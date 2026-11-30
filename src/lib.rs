@@ -131,4 +131,56 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(RustDeskError::PeerNotFound(_))));
     }
+
+    #[test]
+    fn test_mark_favorite_peer_aaa() {
+        // Arrange
+        let mut p = RustDeskPeer::new("peer123", "NAS", "192.168.1.10").unwrap();
+        // Act
+        p.mark_favorite();
+        // Assert
+        assert!(p.is_favorite);
+    }
+
+    #[test]
+    fn test_session_disconnect_not_active_aaa() {
+        // Arrange
+        let mut s = RemoteSession::new("sess-9", "peer123");
+        s.connect();
+        // Act
+        s.disconnect();
+        // Assert
+        assert!(!s.is_active());
+        assert_eq!(s.state, SessionState::Disconnected);
+    }
+
+    #[test]
+    fn test_favorite_peers_filter_aaa() {
+        // Arrange
+        let mut mgr = RustDeskManager::new();
+        let mut fav = RustDeskPeer::new("favpeer", "Fav", "h").unwrap();
+        fav.mark_favorite();
+        mgr.add_peer(fav);
+        mgr.add_peer(RustDeskPeer::new("normpeer", "Norm", "h").unwrap());
+        // Act / Assert
+        assert_eq!(mgr.favorite_peers().len(), 1);
+    }
+
+    #[test]
+    fn test_session_encrypted_and_connecting_initially_aaa() {
+        // Arrange / Act
+        let s = RemoteSession::new("s1", "peer123");
+        // Assert
+        assert!(s.encrypted);
+        assert_eq!(s.state, SessionState::Connecting);
+    }
+
+    #[test]
+    fn test_peer_last_connected_initially_none_aaa() {
+        // Arrange / Act
+        let p = RustDeskPeer::new("peer999", "TV", "h").unwrap();
+        // Assert
+        assert!(p.last_connected.is_none());
+    }
+
 }
