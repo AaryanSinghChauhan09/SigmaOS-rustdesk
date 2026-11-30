@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 //! SigmaOS RustDesk integration: remote desktop session and peer management.
 
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum RustDeskError {
@@ -35,10 +35,23 @@ pub struct RustDeskPeer {
 
 impl RustDeskPeer {
     pub fn new(peer_id: &str, alias: &str, host: &str) -> Result<Self, RustDeskError> {
-        if peer_id.len() < 6 { return Err(RustDeskError::InvalidPeerId(format!("peer_id '{}' too short (min 6 chars)", peer_id))); }
-        Ok(Self { peer_id: peer_id.to_string(), alias: alias.to_string(), host: host.to_string(), last_connected: None, is_favorite: false })
+        if peer_id.len() < 6 {
+            return Err(RustDeskError::InvalidPeerId(format!(
+                "peer_id '{}' too short (min 6 chars)",
+                peer_id
+            )));
+        }
+        Ok(Self {
+            peer_id: peer_id.to_string(),
+            alias: alias.to_string(),
+            host: host.to_string(),
+            last_connected: None,
+            is_favorite: false,
+        })
     }
-    pub fn mark_favorite(&mut self) { self.is_favorite = true; }
+    pub fn mark_favorite(&mut self) {
+        self.is_favorite = true;
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -51,11 +64,22 @@ pub struct RemoteSession {
 
 impl RemoteSession {
     pub fn new(session_id: &str, peer_id: &str) -> Self {
-        Self { session_id: session_id.to_string(), peer_id: peer_id.to_string(), state: SessionState::Connecting, encrypted: true }
+        Self {
+            session_id: session_id.to_string(),
+            peer_id: peer_id.to_string(),
+            state: SessionState::Connecting,
+            encrypted: true,
+        }
     }
-    pub fn connect(&mut self) { self.state = SessionState::Connected; }
-    pub fn disconnect(&mut self) { self.state = SessionState::Disconnected; }
-    pub fn is_active(&self) -> bool { self.state == SessionState::Connected }
+    pub fn connect(&mut self) {
+        self.state = SessionState::Connected;
+    }
+    pub fn disconnect(&mut self) {
+        self.state = SessionState::Disconnected;
+    }
+    pub fn is_active(&self) -> bool {
+        self.state == SessionState::Connected
+    }
 }
 
 pub struct RustDeskManager {
@@ -64,10 +88,19 @@ pub struct RustDeskManager {
 }
 
 impl RustDeskManager {
-    pub fn new() -> Self { Self { peers: Vec::new(), sessions: Vec::new() } }
-    pub fn add_peer(&mut self, p: RustDeskPeer) { self.peers.push(p); }
+    pub fn new() -> Self {
+        Self {
+            peers: Vec::new(),
+            sessions: Vec::new(),
+        }
+    }
+    pub fn add_peer(&mut self, p: RustDeskPeer) {
+        self.peers.push(p);
+    }
     pub fn get_peer(&self, peer_id: &str) -> Result<&RustDeskPeer, RustDeskError> {
-        self.peers.iter().find(|p| p.peer_id == peer_id)
+        self.peers
+            .iter()
+            .find(|p| p.peer_id == peer_id)
             .ok_or_else(|| RustDeskError::PeerNotFound(peer_id.to_string()))
     }
     pub fn start_session(&mut self, session: RemoteSession) -> Result<(), RustDeskError> {
@@ -85,7 +118,11 @@ impl RustDeskManager {
     }
 }
 
-impl Default for RustDeskManager { fn default() -> Self { Self::new() } }
+impl Default for RustDeskManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -182,5 +219,4 @@ mod tests {
         // Assert
         assert!(p.last_connected.is_none());
     }
-
 }
