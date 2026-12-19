@@ -1,6 +1,6 @@
 ---
 name: sigmaos-rustdesk-maintenance
-description: Maintain SigmaOS-rustdesk (system): RustDesk remote desktop management for SigmaOS
+description: "Maintain SigmaOS-rustdesk (system): RustDesk remote desktop management for SigmaOS"
 ---
 
 # SigmaOS-rustdesk Maintenance & Parity Skill
