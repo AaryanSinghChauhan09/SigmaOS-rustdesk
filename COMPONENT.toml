@@ -3,3 +3,6 @@ name = "SigmaOS-rustdesk"
 version = "0.1.0"
 category = "tools"
 description = "RustDesk remote desktop management for SigmaOS"
+
+[maturity]
+status = "implemented"
