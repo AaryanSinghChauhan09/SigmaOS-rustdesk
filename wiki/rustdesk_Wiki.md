@@ -6,7 +6,7 @@ RustDesk remote desktop management for SigmaOS
 
 SigmaOS-rustdesk is a SigmaOS component. **Category:** tools
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-rustdesk`
 
 **Depends on:** (none)
 
